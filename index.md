@@ -15,7 +15,7 @@
 <br><br>
 
 
-**2023-06-07** V3 hardware (24 characters) released, 74HC154 eliminated. New circuit design adds charliplexing to led multiplexing to simplify design. No more SMD to solder makes a more robust kit.
+**2023-06-07** V3 hardware (24 characters) released, 74HC154 eliminated. New circuit design adds charlieplexing to led multiplexing to simplify design. No more SMD to solder makes a more robust kit.
 
 
 
@@ -26,9 +26,9 @@
 
 This is a web synchronized clock featuring 14 segment LED displays, allowing spelled word time display options, plus various numeric character sets.
 
-The S14Clock is available for purchase from [store139 in Tindie](https://www.tindie.com/products/29601/).
+The S14Clock is available for purchase from store139 on Tindie ([S14-12](https://www.tindie.com/products/29601/) / [S14-24](https://www.tindie.com/products/29619/)).
 
-If you are building this project, there are additonal tips in the [project wiki page](https://github.com/simpleavr/s14clock/wiki).
+If you are building this project, there are additional tips in the [project wiki page](https://github.com/simpleavr/s14clock/wiki).
 
 Github repository, [my github repository](https://github.com/simpleavr/s14clock)
 
@@ -37,9 +37,9 @@ Firmware Installer [click here](./install.html).
 
  <img src="images/s14-12-24_00.JPG" alt="IMG" style="border:2px solid #555;margin-right:10px" width="360"/> <img src="images/s14-24-12_01.JPG" alt="IMG" style="border:2px solid #555;margin-right:10px" width="360"/>
 
-Two versions of 12 (S14-12) and (S14-24) 24 characters were created, with same functionality. The clock offers various display format and optons. It can also be used as an internet display, accepting messages via a web page.
+Two versions of 12 (S14-12) and 24 (S14-24) characters were created, with same functionality. The clock offers various display formats and options. It can also be used as an internet display, accepting messages via a web page.
 
-A single tactile button is used to advance one of the eight present display formats / messages. The same button when pressn-hold allows cycling between various display transition effects.
+A single tactile button is used to advance one of the eight preset display formats / messages. The same button when press-n-hold allows cycling between various display transition effects.
 
 A countdown timer can also be activated via double tapping the button. Setup is done via a web interface that allow for 8 preset display formats / messages.
 
@@ -67,7 +67,7 @@ A countdown timer can also be activated via double tapping the button. Setup is 
 
 ### Initial Setup
 
-The device must be connect to your home network in order to gain time server access via the internet. You will need to provide your home network name (SSID) and password via the setup portal the clock provides on first use.
+The device must be connected to your home network in order to gain time server access via the internet. You will need to provide your home network name (SSID) and password via the setup portal the clock provides on first use.
 
 Power up your S14Clock, you should see the message "CONNECTING.." after a brief display checkup. If no WIFI credentials are saved yet, the clock starts its own access point and shows its name (e.g. "ESP-1A2B3C") on the display.
 
@@ -79,13 +79,11 @@ The setup page should open by itself (captive portal). If it does not, browse to
 
 Choose "Configure WiFi", select your home network from the list, enter its password and hit "Save".
 
-The setup portal stays open for 5 minutes. If nothing is saved in that time the clock shows "NO WIFI"; press the 'RST' button to try again.
+The setup portal stays open for 5 minutes. If nothing is saved in that time the clock briefly shows "NO WIFI", then "STANDALONE", and runs in standalone mode without WIFI; press the 'RST' button to try again.
 
- <img src="images/ap01.png" alt="IMG" style="border:2px solid #555;margin-right:10px" width="240"/> <img src="images/ap02.png" alt="IMG" style="border:2px solid #555;margin-right:10px" width="240"/> <img src="images/ap03.png" alt="IMG" style="border:2px solid #555;margin-right:10px" width="240"/>
+ <img src="images/ap02.png" alt="IMG" style="border:2px solid #555;margin-right:10px" width="240"/> <img src="images/ap03.png" alt="IMG" style="border:2px solid #555;margin-right:10px" width="240"/>
 
- 
-
-Your S14Clock should connect to your home network and will start to work after showing it's IP address briefly. You may need to reset the S14Clock via the bottom hardware reset button.
+Your S14Clock should connect to your home network and will start to work after showing its IP address briefly. If needed, you can restart the S14Clock via the hardware reset ('RST') button on the back.
 
 ### Application Notes (Clock Unit)
 
@@ -95,23 +93,24 @@ The S14Clock make use of the button on the ESP32 module for local functionalitie
 
 - Single press advances (cycles) the 8 preset display format / messages.
 - Press-n-hold advances the display transition effect, subsequent presses cycles to the next transition effect.
-- Double press in quick succession starts the countdown / countup timer with the present countdown / countup message. Double presses again when clock unit is already in countdown mode will advance the countdown time. Single key press cancels the countdown timer.
+- Double press in quick succession starts the countdown / countup timer with the preset countdown / countup message. Double presses again when clock unit is already in countdown mode will advance the countdown time. Single key press cancels the countdown timer.
 
 ### Application Notes (Web Server)
 
-Upon power up the S14Clock will show it's IP address briefly. The S14Clock runs a web server for configuration and customization. Enter the IP address via a browser to access the appliation server.
+Upon power up the S14Clock will show its IP address briefly. The S14Clock runs a web server for configuration and customization. Enter the IP address via a browser to access the application server.
 
-The **primary buttons** at the top of the page serves the following purposes;
+The **primary buttons** at the top of the page serve the following purposes:
 
 - **Count Down** turns the display into a countdown timer, additional press on this button advances the countdown time.
 - **Advance Display** cycle to the next display format, as setup via "Display Content" entries.
 - **Reset Configuration** resets S14Clock to preset default configuration values.
-- **Reset WIFI** forget current WIFI credentials, next power up will require WIFI setup again.
+- **Reset WIFI Credentials** forget current WIFI credentials and restart into WIFI setup mode.
+- **Firmware Update** opens the over-the-air (OTA) firmware upload page (`/update`).
 - **Use** button to confirm use of system discovered Posix TZ (timezone) configuration.
 
  <img src="images/s14web_01a.png" alt="IMG" style="border:2px solid #555;margin-right:10px" width="240"/>
 
-**Ad-hoc messages** can be entered and send to the S14Clock display. If entered text is prefixed with ~x or ~X, message will expire in 10 or 60 seconds and clock will return to previous display content.
+**Ad-hoc messages** can be entered and sent via the **One-time Message** box below the configuration form. If entered text is prefixed with ~x or ~X, message will expire in 10 or 60 seconds and clock will return to previous display content.
 
 Eight sets of **display contents** (left plus right aligned text and tokens) can be configured, along with checkboxes to turn them on and off. The "on" contents will be cycled through the cycle / advance display button.
 
@@ -126,12 +125,11 @@ Optional **Alternate NTP Server** entry if you want a different or local NTP ser
 
 Tokens are used to substitute current date time elements and also font used. Their usage can be found in the "Format Control" section below.
 
-The rest of the configuration parameters are self explainary. Countdown Increments, Transit Effects, Cycle Seconds (0 for no content cycling), Brightness, Rotate (when display is turn upside down), All Caps, Auresh (special font) and Time Zone.
+The rest of the configuration parameters are self-explanatory: Countdown Increment, Transition Effect, Cycle Seconds (0 for no content cycling), Brightness (0–3), Rotate (when display is turned upside down), All Caps, All Transitions (cycle through all transition effects), and GMT Time Zone. Alternate character sets (Kanji, Flower Code, Vertical numerics, and Aurebesh) are enabled per slot using format tokens (`~1`–`~4`).
 
-The **Format Control** section explains how tokens can be used to display various date time elements, plus other special features in S14Clock, builtin features are in the format of tilde + code (ex. ~W), strtime() tokens in the format of percent + code (ex. %H), strtime() is a C language function for date time formatting.
+The **Format Control** section explains how tokens can be used to display various date time elements, plus other special features in S14Clock: builtin features are in the format of tilde + code (ex. ~W), strftime() tokens in the format of percent + code (ex. %H), where strftime() is a C language function for date time formatting.
 
-Change of **Time Zone**, after clicking on the 'Save' button, will also require a hardware reset on the clock unit to take effect. This is a failsafe setup, as
-the **Posix TZ** setting should already cover the GMT offset and provide daylight saving time information.
+Changes to **Time Zone**, **NTP Override**, or **Posix TZ** take effect immediately after clicking **Save Configuration**. Using **Posix TZ** is recommended because it covers both the GMT offset and automatic daylight saving time switching.
 
 
 ### Startup Options
@@ -140,11 +138,11 @@ the **Posix TZ** setting should already cover the GMT offset and provide dayligh
 
 Upon startup or hardware reset, the clock unit will show briefly various messages, pressing button 0 (of the S2 Mini board) at various stages will allow for certain operations.
 
-Upon power-up, display will show "000000000000..." for 0.7 seconds, followed by "************..." for 0.4 seconds, it will then show the firmware and hardware versions for 2 seconds.
+Upon power-up, display will show "OOOOOOOOOOOO..." for 0.7 seconds, followed by "************..." for 0.4 seconds, it will then show the firmware and hardware versions for 2 seconds.
 
 
 
-During the show of "000000000000...", press and hold button 0 will **reset the WIFI credentials** of the clock unit, and upon next reset the clock unit will be placed in strict setup mode only, and will not search for WIFI network setup previously.
+During the show of "OOOOOOOOOOOO...", press and hold button 0 to **reset the WIFI credentials**. The display counts down 3 seconds ("HOLD 3s TO RESET" / "3s TO RESET"); keep holding until the countdown finishes. The display flashes "WIFI SETTINGS CLEARED" ("WIFI CLEARED" on S14-12) and proceeds directly into the WIFI setup portal. Holding button 0 when "CONNECTING.." appears starts "CONFIG MODE" directly without clearing saved credentials.
 
 
 
@@ -203,7 +201,7 @@ Component placement follows printed circuit board footprints. As all components 
 ### Schematic and Source Code
 
 ```
-           (S14-24V3 Clock) **latest design, replaces S14-24, eleminates 74HC154**
+           (S14-24V3 Clock) **latest design, replaces S14-24, eliminates 74HC154**
            ESP32 S2 MINI
          -----------------                             2x 3692AS LED Displays
         |                 |                  _____________________________________
@@ -229,7 +227,7 @@ Component placement follows printed circuit board footprints. As all components 
         |           .   ..| ....     similar to all common lines     ..../ |
         |           .   ..|    ....                                        |
         |           com 13|------------------------------------------------+ 
-        |                 |    **digits become segments, and segments become digits in this charliplexing configuration**
+        |                 |    **digits become segments, and segments become digits in this charlieplexing configuration**
         |                 |                            2x 3692AS LED Displays
         |                 |                  _____________________________________
         |           com 0 |---------------->|D1  ___                         ___  |
@@ -336,7 +334,7 @@ Component placement follows printed circuit board footprints. As all components 
         +-----------------+  * actual io pin to row / col map depends on PCB version
 
 ```
-The io pin mappings between ESP32 and the led modules are not shown in the schematic. They can be found in the source file. As there are different version of design, the source code is made so that the mapping can be re-defined easily via #define statements. Please consult source code for details.
+The IO pin mappings between ESP32 and the LED modules are not shown in the schematic. They are defined in `s14clock_firmware/zf1.pl` (which generates `map.h`), and the firmware automatically detects the hardware revision (V2, V2L, or V3) at boot. Please consult the source code for details.
 
 This is an open source project. Source code and build instructions can be found in [my github repository](https://github.com/simpleavr/s14clock)
 
